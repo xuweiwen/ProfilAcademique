@@ -15,6 +15,7 @@
   highlight: true
   highlight_text: "(highlight)"
   note: "(*Equal contribution)"
+  contribution: Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
   links: 
     - name: arXiv
       url: https://arxiv.org
@@ -36,6 +37,7 @@
   highlight: false
   highlight_text: null
   note: null
+  contribution: null
   links: 
     - name: arXiv
       url: https://arxiv.org

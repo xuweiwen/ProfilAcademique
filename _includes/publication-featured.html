@@ -6,6 +6,8 @@
     <img
         src="{{ include.pub.image | relative_url }}"
         alt="{{ include.pub.title_short | default: include.pub.title }} cover"
+        loading="lazy"
+        decoding="async"
     >
   </div>
 
@@ -48,6 +50,13 @@
         {% for link in include.pub.links %}
           [<a href="{{ link.url }}">{{ link.name }}</a>]{% unless forloop.last %} {% endunless %}
         {% endfor %}
+        {% if include.pub.contribution %}
+          {% assign notice_id = include.pub.title | strip_html | slugify | prepend: 'contribution-' %}
+          [<a href="#" class="show-notice-link" data-target="{{ notice_id }}" data-toggle aria-controls="{{ notice_id }}" aria-expanded="false">Contribution</a>]
+          <div id="{{ notice_id }}" class="notice--info hidden">
+            <p>{{ include.pub.contribution | escape }}</p>
+          </div>
+        {% endif %}
       </div>
     {% endif %}
   </div>

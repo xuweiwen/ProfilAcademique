@@ -19,8 +19,16 @@ function initShowNotice() {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       const targetId = link.getAttribute('data-target');
-      const duration = parseInt(link.getAttribute('data-duration'), 10) || 5000;
-      if (targetId) showNotice(targetId, duration);
+      if (!targetId) return;
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      if (link.hasAttribute('data-toggle')) {
+        const hidden = box.classList.toggle('hidden');
+        link.setAttribute('aria-expanded', String(!hidden));
+      } else {
+        const duration = parseInt(link.getAttribute('data-duration'), 10) || 5000;
+        showNotice(targetId, duration);
+      }
     });
   });
 }
